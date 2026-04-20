@@ -1,45 +1,42 @@
 # Local AI Jarvis
 
-Local AI Jarvis is a local-first Windows desktop assistant built for fast voice control, privacy, and everyday convenience.
+Local AI Jarvis is a local-first Windows desktop assistant focused on privacy, fast voice control, and practical automation.
 
-It can wake on a double clap or the word `Jarvis`, recognize commands offline, show a live on-screen orb while active, and launch apps, games, music, folders, and web searches from natural language.
+It wakes on a double clap or the word `Jarvis`, recognizes commands offline, shows a live desktop orb while running, and can launch apps, games, music, folders, and web actions from natural language.
 
 ## Highlights
 
-- wakes on a double clap
-- wakes when you say `Jarvis`
-- recognizes spoken requests offline with local Whisper or Vosk
-- shows a purple sphere in the upper-right corner while running
-- opens apps by name
-- opens games by name
-- plays songs by name
-- handles multi-open requests like "open Discord and Spotify and VS Code"
-- slowly adapts to your habits using a local JSON memory file
+- offline speech recognition with local Whisper or Vosk
+- double-clap or voice wake
+- visible desktop orb while the assistant is active
+- app, game, folder, website, and music launching
+- multi-action commands such as `open discord and chrome`
+- local usage memory that adapts to your phrasing over time
+- local-first design with minimal cloud dependency
 
 ## Why this project
 
-Most desktop assistants are either cloud-heavy, locked into one ecosystem, or too invasive for a simple personal workflow. This project is meant to be a more practical alternative: a customizable Windows assistant that stays as local as possible, gives clear visual feedback through the orb, and can be extended with your own apps, games, aliases, bundles, and routines.
+Most desktop assistants are either cloud-heavy, locked into one ecosystem, or too intrusive for a simple personal workflow. This project is meant to be a more practical alternative: a customizable Windows assistant that stays as local as possible, gives clear visual feedback through the orb, and can be extended with your own apps, games, aliases, bundles, and routines.
 
 ## Privacy model
 
 This project is designed to stay local:
 
-- speech recognition uses local Whisper or Vosk models on your machine
-- clap detection is done from live microphone amplitude only
+- speech recognition runs on your machine
+- clap detection uses live microphone amplitude only
 - habit learning is stored in local JSON files under `data/`
-- no cloud API calls are required
+- no cloud API calls are required for normal command execution
 
-News lookups are the main exception: when you ask for current news, Jarvis fetches fresh Google News RSS headlines so it can read back something current.
+Current news lookups are the main exception: if you ask for current news, Jarvis fetches fresh Google News RSS headlines.
 
 ## What it can do
 
-Examples:
+Example commands:
 
 - `open spotify`
 - `open discord and vscode`
 - `fire up discord`
 - `bring up chrome and then play gustave on spotify`
-- `launch chrome, notion, and cursor`
 - `play bohemian rhapsody`
 - `throw on gustave by lorien testard on spotify`
 - `open my work apps`
@@ -61,9 +58,12 @@ Examples:
 - `turn it up a bit`
 - `shut down mass effect legendary edition`
 
-You can also define custom bundles like `work apps` that open several apps at once.
-You can define games separately if they need launch arguments or launcher-specific commands.
-Jarvis also auto-discovers Steam library games and scans configured game folders for launchable files.
+Jarvis can also:
+
+- define custom bundles like `work apps`
+- define manual app, game, song, website, and folder aliases
+- auto-discover Start Menu apps
+- scan Steam libraries and configured game folders for launchable games
 
 ## Setup
 
@@ -75,53 +75,25 @@ pip install -r requirements.txt
 ```
 
 3. Download an offline Vosk model for wake-word detection and set `vosk_model_path`.
-4. For better multilingual command recognition, let `faster-whisper` download the configured Whisper model on first run, or pre-download it yourself.
+4. Let `faster-whisper` download the configured Whisper model on first run, or pre-download it yourself.
 5. Copy `config\assistant_config.example.json` to `config\assistant_config.json`.
-6. Edit the config with paths to your apps, songs, bundles, and model settings.
+6. Edit the config for your machine.
 7. Start the assistant:
 
 ```powershell
 python main.py
 ```
 
-To run it silently in the background, use:
+To run it silently in the background:
 
 ```powershell
 wscript .\run_jarvis_hidden.vbs
 ```
 
-When Jarvis is active, a purple orb appears in the upper-right corner so you can tell it is running. The orb changes state when Jarvis wakes, listens, thinks, or completes an action.
-
 If clap wake is not triggering, run the local mic monitor:
 
 ```powershell
 python tools\mic_debug.py
-```
-
-## GitHub publishing
-
-If you want to publish this project for other people to use, keep these files local and out of the repo:
-
-- `config/assistant_config.json`
-- `data/`
-- `models/`
-- downloaded archives like local model `.zip` files
-
-This repo already includes a `.gitignore` for that. Other people should use:
-
-- `config/assistant_config.example.json` as the template
-- `requirements.txt` for dependencies
-- the README for setup steps
-
-Typical publish flow:
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/YOUR_REPO.git
-git push -u origin main
 ```
 
 ## Config notes
@@ -138,37 +110,37 @@ App targets can be:
 Song targets can be:
 
 - local audio files
-- folders/playlists
+- folders or playlists
 - URLs
-- Spotify/YouTube Music/custom protocol links
+- Spotify or YouTube Music links
 
-Song entries can also include `spoken_aliases` for pronunciation-friendly matching. This is especially useful for:
+Song entries can include `spoken_aliases` for pronunciation-friendly matching. This is especially useful for:
 
-- Spanish titles with accents like `senorita` for `señorita`
+- Spanish titles with accents, such as `senorita` for `señorita`
 - French titles where the spoken form drops accents
-- Japanese and Korean songs where you want romanized phrases like `gurenge`, `yoasobi gunjo`, or `bts bomnal`
+- Japanese and Korean songs where you want romanized phrases like `gurenge` or `bomnal`
 
-The assistant can also auto-discover Start Menu apps and scan your local music folders, so manual config is mostly for custom aliases, bundles, or special launch commands.
+Useful config values:
 
-`music_volume_boost` controls how much Jarvis nudges the system volume upward after starting a song.
-`steam_root_paths` and `game_library_paths` control where Jarvis looks for installed games.
-`spotify_warm_focus_delay_ms` and `spotify_focus_delay_ms` control how quickly Jarvis drives Spotify when it is already open versus cold-starting.
-`command_silence_seconds` controls how quickly Jarvis stops listening once you finish speaking.
-`speech_backend` controls the command recognizer. Use `whisper` for multilingual speech, or `vosk` if you want the older lightweight path.
-`whisper_model` controls the quality/speed tradeoff. `small` is a good default, `medium` is more accurate, and larger models need a stronger machine.
-`whisper_compute_type` controls local inference speed. `int8` is the safest CPU default.
-`command_speech_threshold` controls how loudly you need to speak before Jarvis starts capturing a Whisper command.
-`open_news_in_browser` controls whether it also opens Google News after speaking.
-`news_headline_count` controls how many headlines it reads in each briefing.
+- `music_volume_boost`
+- `steam_root_paths`
+- `game_library_paths`
+- `spotify_warm_focus_delay_ms`
+- `spotify_focus_delay_ms`
+- `command_silence_seconds`
+- `speech_backend`
+- `whisper_model`
+- `whisper_compute_type`
+- `command_speech_threshold`
+- `open_news_in_browser`
+- `news_headline_count`
 
 For reliable Spotify playback, create a Spotify developer app and set:
 
 - `spotify_client_id`
 - `spotify_redirect_uri`
 
-Jarvis will store Spotify auth tokens locally in `data\spotify_auth.json` and use the official Spotify Web API to search tracks and start playback on your active Spotify device.
-
-Bundles are named groups of apps that can all be opened together.
+Jarvis stores Spotify auth tokens locally in `data\spotify_auth.json` and uses the Spotify Web API to search tracks and start playback on your active Spotify device.
 
 Example song config:
 
@@ -179,12 +151,14 @@ Example song config:
     "aliases": ["señorita"],
     "spoken_aliases": ["senorita", "senyorita"]
   },
-  "紅蓮華": {
+  "gurenge": {
     "target": "spotify:track:example",
+    "aliases": ["紅蓮華"],
     "spoken_aliases": ["gurenge", "lisa gurenge"]
   },
-  "봄날": {
+  "spring day": {
     "target": "spotify:track:example",
+    "aliases": ["봄날"],
     "spoken_aliases": ["bomnal", "spring day bts"]
   }
 }
@@ -200,16 +174,16 @@ That memory helps it:
 - learn phrase aliases for apps and songs you repeatedly trigger
 - improve fuzzy matching over time without sending anything anywhere
 
-## Clap wake
+## Wake behavior
 
 The assistant waits locally for either:
 
 - two clap spikes close together
 - the spoken wake phrase `Jarvis`
 
-After that it listens for your full command.
+After that it listens for your command.
 
-You can also say the wake phrase and command together, like:
+You can also say the wake phrase and command together, such as:
 
 - `Jarvis open Discord`
 - `Jarvis open Chrome and Spotify`
@@ -225,9 +199,24 @@ You will likely need to tune these config values for your microphone:
 ## Limitations
 
 - Auto-discovery is limited to the local folders you allow it to scan.
-- Truly good offline speech quality depends on the microphone and the local speech model you use.
-- Song matching is based on configured aliases and local fuzzy matching, not internet search.
-- Pronunciation-aware matching works best when you add a few `spoken_aliases` for songs whose spoken form differs a lot from the written title.
+- Offline speech quality depends heavily on your microphone and local speech model.
+- Song matching is based on configured aliases and local fuzzy matching, not full internet search.
+- Pronunciation-aware matching works best when you add `spoken_aliases` for songs whose spoken form differs a lot from the written title.
+
+## Publishing notes
+
+If you publish this project, keep these files local and out of the repo:
+
+- `config/assistant_config.json`
+- `data/`
+- `models/`
+- downloaded archives such as local model `.zip` files
+
+This repo already includes a `.gitignore` for that. Public users should rely on:
+
+- `config/assistant_config.example.json`
+- `requirements.txt`
+- this README
 
 ## Files
 
