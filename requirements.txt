@@ -1,0 +1,4 @@
+numpy>=1.26.0
+sounddevice>=0.4.6
+vosk>=0.3.45
+faster-whisper>=1.1.0

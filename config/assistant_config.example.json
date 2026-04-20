@@ -1,0 +1,137 @@
+{
+  "assistant_name": "Jarvis",
+  "wake_phrase": "jarvis",
+  "speech_backend": "whisper",
+  "input_device": null,
+  "sample_rate": 16000,
+  "clap_threshold": 0.55,
+  "clap_window_seconds": 0.8,
+  "cooldown_seconds": 2.0,
+  "listen_seconds": 8,
+  "command_silence_seconds": 1.2,
+  "command_speech_threshold": 0.015,
+  "whisper_model": "small",
+  "whisper_device": "cpu",
+  "whisper_compute_type": "int8",
+  "whisper_language": "",
+  "open_news_in_browser": true,
+  "news_headline_count": 3,
+  "music_volume_boost": 14,
+  "spotify_client_id": "your_spotify_client_id",
+  "spotify_redirect_uri": "http://127.0.0.1:43821/callback",
+  "spotify_market": "US",
+  "spotify_device_keywords": [
+    "spotify",
+    "desktop",
+    "computer"
+  ],
+  "spotify_warm_focus_delay_ms": 700,
+  "spotify_focus_delay_ms": 2200,
+  "vosk_model_path": "C:\\\\vosk-model-small-en-us-0.15",
+  "steam_root_paths": [
+    "C:\\Program Files (x86)\\Steam",
+    "C:\\Program Files\\Steam"
+  ],
+  "app_discovery_paths": [
+    "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs",
+    "%ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs"
+  ],
+  "game_library_paths": [
+    "C:\\XboxGames",
+    "D:\\Games",
+    "D:\\SteamLibrary\\steamapps\\common"
+  ],
+  "music_library_paths": [
+    "C:\\Users\\ivann\\Music"
+  ],
+  "max_scan_depth": 4,
+  "apps": {
+    "spotify": {
+      "target": "shell:AppsFolder\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+      "aliases": [
+        "music app"
+      ]
+    },
+    "discord": {
+      "target": "C:\\\\Users\\\\ivann\\\\AppData\\\\Local\\\\Discord\\\\Update.exe --processStart Discord.exe",
+      "aliases": []
+    },
+    "vscode": {
+      "target": "C:\\\\Users\\\\ivann\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\Code.exe",
+      "aliases": [
+        "visual studio code",
+        "code"
+      ]
+    },
+    "chrome": {
+      "target": "C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe",
+      "aliases": [
+        "google chrome",
+        "browser"
+      ]
+    }
+  },
+  "games": {
+    "minecraft": {
+      "target": "C:\\\\XboxGames\\\\Minecraft Launcher\\\\Content\\\\MinecraftLauncher.exe",
+      "aliases": [
+        "mc"
+      ]
+    },
+    "valorant": {
+      "target": "C:\\\\Riot Games\\\\Riot Client\\\\RiotClientServices.exe --launch-product=valorant --launch-patchline=live",
+      "aliases": []
+    }
+  },
+  "songs": {
+    "bohemian rhapsody": {
+      "target": "spotify:track:7tFiyTwD0nx5a1eklYtX2J",
+      "aliases": [
+        "queen bohemian rhapsody"
+      ],
+      "spoken_aliases": [
+        "bohemian rhapsody by queen"
+      ]
+    }
+  },
+  "websites": {
+    "youtube": {
+      "target": "https://www.youtube.com",
+      "aliases": []
+    },
+    "gmail": {
+      "target": "https://mail.google.com",
+      "aliases": [
+        "email"
+      ]
+    },
+    "github": {
+      "target": "https://github.com",
+      "aliases": []
+    },
+    "spotify web": {
+      "target": "https://open.spotify.com",
+      "aliases": [
+        "spotify site"
+      ]
+    },
+    "youtube music": {
+      "target": "https://music.youtube.com",
+      "aliases": [
+        "yt music"
+      ]
+    }
+  },
+  "folders": {},
+  "bundles": {
+    "work apps": [
+      "chrome",
+      "discord",
+      "vscode"
+    ],
+    "music setup": [
+      "spotify",
+      "discord"
+    ]
+  }
+}
